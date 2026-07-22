@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+apps/api/.env
+apps/api/.env.*
+!apps/api/.env.example
+apps/api/uploads
+apps/api/prisma/dev.db
+apps/api/prisma/dev.db-journal
+**/*.local
+.DS_Store

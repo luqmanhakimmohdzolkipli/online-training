@@ -1,0 +1,155 @@
+/* Nexa Brand Guidelines v1.2 — CSS variables for UI builds.
+   Button hover/active/disabled/focus and shadow pixel values are proposed
+   implementations, not brand-approved constants. See SKILL.md known gaps. */
+
+@import url('https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root {
+  /* Colors */
+  --nexa-navy: #0f172a;
+  --nexa-teal: #159e8c;
+  --nexa-sky: #4da3e0;
+  --nexa-sun: #f2c94c;
+  --nexa-cream: #faf7f0;
+  --nexa-surface: #eef6f4; /* derived */
+  --nexa-text-primary: #0f172a;
+  --nexa-text-secondary: #475569; /* AA fix vs brand #64748B on cream/surface (measured 4.45 < 4.5) */
+  --nexa-border: #e1e6ea; /* derived */
+
+  --nexa-success: #16a34a;
+  --nexa-warning: #f59e0b;
+  --nexa-error: #dc2626;
+  --nexa-info: #2563eb;
+
+  /* Proposed interaction tints (~8% darker) */
+  --nexa-teal-hover: #128a7a;
+  --nexa-teal-active: #10766a;
+  --nexa-error-hover: #c81e1e;
+  --nexa-error-active: #b91c1c;
+  --nexa-disabled-bg: #e1e6ea;
+  --nexa-disabled-text: #94a3b8;
+
+  /* Typography */
+  --nexa-font-display: 'Literata', Georgia, serif;
+  --nexa-font-ui: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* Spacing — 8px grid */
+  --nexa-space-1: 4px;
+  --nexa-space-2: 8px;
+  --nexa-space-3: 12px;
+  --nexa-space-4: 16px;
+  --nexa-space-5: 24px;
+  --nexa-space-6: 32px;
+  --nexa-space-7: 48px;
+  --nexa-space-8: 64px;
+
+  /* Radius */
+  --nexa-radius-sm: 8px;
+  --nexa-radius-md: 12px;
+  --nexa-radius-lg: 16px;
+  --nexa-radius-xl: 24px;
+
+  /* Shadows — proposed elevation implementations */
+  --nexa-shadow-card: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --nexa-shadow-modal: 0 10px 25px rgba(15, 23, 42, 0.12), 0 4px 10px rgba(15, 23, 42, 0.08);
+  --nexa-shadow-floating: 0 20px 40px rgba(15, 23, 42, 0.16), 0 8px 16px rgba(15, 23, 42, 0.1);
+
+  /* Focus ring — proposed (sky) */
+  --nexa-focus-ring: 0 0 0 3px rgba(77, 163, 224, 0.45);
+}
+
+/* Base page defaults */
+.nexa-root {
+  background-color: var(--nexa-cream);
+  color: var(--nexa-text-primary);
+  font-family: var(--nexa-font-ui);
+}
+
+.nexa-display {
+  font-family: var(--nexa-font-display);
+}
+
+/* Buttons — four variants; interaction states are proposed */
+.nexa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nexa-space-2);
+  padding: var(--nexa-space-3) var(--nexa-space-5);
+  border-radius: var(--nexa-radius-sm);
+  font-family: var(--nexa-font-ui);
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.nexa-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--nexa-focus-ring);
+}
+
+.nexa-btn:disabled,
+.nexa-btn[aria-disabled='true'] {
+  background-color: var(--nexa-disabled-bg);
+  color: var(--nexa-disabled-text);
+  border-color: var(--nexa-disabled-bg);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.nexa-btn-primary {
+  background-color: var(--nexa-teal);
+  color: #ffffff;
+}
+
+.nexa-btn-primary:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--nexa-teal-hover);
+}
+
+.nexa-btn-primary:active:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--nexa-teal-active);
+}
+
+.nexa-btn-secondary {
+  background-color: #ffffff;
+  color: var(--nexa-teal);
+  border-color: var(--nexa-teal);
+}
+
+.nexa-btn-secondary:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--nexa-surface);
+}
+
+.nexa-btn-secondary:active:not(:disabled):not([aria-disabled='true']) {
+  background-color: #dceeea;
+}
+
+.nexa-btn-ghost {
+  background-color: transparent;
+  color: var(--nexa-teal);
+}
+
+.nexa-btn-ghost:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--nexa-surface);
+}
+
+.nexa-btn-ghost:active:not(:disabled):not([aria-disabled='true']) {
+  background-color: #dceeea;
+}
+
+.nexa-btn-danger {
+  background-color: var(--nexa-error);
+  color: #ffffff;
+}
+
+.nexa-btn-danger:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--nexa-error-hover);
+}
+
+.nexa-btn-danger:active:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--nexa-error-active);
+}

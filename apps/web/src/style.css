@@ -1,0 +1,48 @@
+/* Single token source: design-system skill assets. Do not duplicate hex here. */
+@import '../../../.cursor/skills/nexa-frontend/assets/tokens.css';
+@import 'tailwindcss';
+
+@theme {
+  --color-nexa-navy: var(--nexa-navy);
+  --color-nexa-teal: var(--nexa-teal);
+  --color-nexa-teal-hover: var(--nexa-teal-hover);
+  --color-nexa-teal-active: var(--nexa-teal-active);
+  --color-nexa-sky: var(--nexa-sky);
+  --color-nexa-sun: var(--nexa-sun);
+  --color-nexa-cream: var(--nexa-cream);
+  --color-nexa-surface: var(--nexa-surface);
+  --color-nexa-border: var(--nexa-border);
+  --color-nexa-success: var(--nexa-success);
+  --color-nexa-warning: var(--nexa-warning);
+  --color-nexa-error: var(--nexa-error);
+  --color-nexa-error-hover: var(--nexa-error-hover);
+  --color-nexa-info: var(--nexa-info);
+  --color-nexa-secondary: var(--nexa-text-secondary);
+  --color-nexa-disabled-bg: var(--nexa-disabled-bg);
+  --color-nexa-disabled-text: var(--nexa-disabled-text);
+
+  --font-nexa-display: var(--nexa-font-display);
+  --font-nexa-ui: var(--nexa-font-ui);
+
+  --radius-nexa-sm: var(--nexa-radius-sm);
+  --radius-nexa-md: var(--nexa-radius-md);
+  --radius-nexa-lg: var(--nexa-radius-lg);
+  --radius-nexa-xl: var(--nexa-radius-xl);
+
+  --shadow-nexa-card: var(--nexa-shadow-card);
+  --shadow-nexa-modal: var(--nexa-shadow-modal);
+  --shadow-nexa-focus: var(--nexa-focus-ring);
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--nexa-font-ui);
+  background: var(--nexa-cream);
+  color: var(--nexa-text-primary);
+}

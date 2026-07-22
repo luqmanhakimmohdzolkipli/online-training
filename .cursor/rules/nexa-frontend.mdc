@@ -1,0 +1,16 @@
+---
+description: Always load Nexa frontend design skill before any work in this repo
+alwaysApply: true
+---
+
+# Nexa frontend — mandatory start
+
+Before ANY task in this repository (feature, fix, UI, API scaffold, research-to-build, commit prep that touches UI):
+
+1. Read and follow `.cursor/skills/nexa-frontend/SKILL.md`
+2. For UI/styling: read `.cursor/skills/nexa-frontend/assets/tokens.css` first
+3. If project uses Tailwind: merge `.cursor/skills/nexa-frontend/assets/tailwind.extend.js` — do not load both CSS button classes and Tailwind extend for the same controls
+4. Use Nexa color/typography/spacing/radius tokens only — no ad-hoc purple/indigo themes, no off-palette gradients
+5. Surface known gaps from the skill when relevant (logo vector missing, contrast unverified, Sun vs Warning clash, derived Surface/Border)
+
+Stack preferences for this project (user rules): pnpm, Pinia, Tailwind, SOLID, existing UI components before new ones, global UI → `ui` components folder.

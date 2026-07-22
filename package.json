@@ -1,0 +1,21 @@
+{
+  "name": "online-training",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.10.0",
+  "scripts": {
+    "dev": "pnpm -r --parallel run dev",
+    "dev:web": "pnpm --filter @online-training/web dev",
+    "dev:api": "pnpm --filter @online-training/api dev",
+    "build": "pnpm -r run build",
+    "db:generate": "pnpm --filter @online-training/api db:generate",
+    "db:push": "pnpm --filter @online-training/api db:push",
+    "db:seed": "pnpm --filter @online-training/api db:seed",
+    "smoke": "pnpm --filter @online-training/api smoke",
+    "vercel:env": "node scripts/vercel-sync-env.mjs",
+    "vercel:prod": "pnpm dlx vercel --prod"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
